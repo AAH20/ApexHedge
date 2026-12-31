@@ -1,13 +1,13 @@
 {
   "schema_version": "0.1.0",
-  "run_id": "apexhedge-20261231T142812019238Z",
+  "run_id": "apexhedge-20261231T142958219959Z",
   "status": "valid",
   "claim_kind": "measured",
   "provenance": {
     "repository_url": "https://github.com/AAH20/ApexHedge",
-    "commit": "4af2b3a7b4d108f9efee94c8213d6b3e5c70b4b8",
+    "commit": "bccb20aef4029d8e0b670fe850f51ad76e6f04b4",
     "dirty": true,
-    "recorded_at": "2026-12-31T14:28:12.019395+00:00",
+    "recorded_at": "2026-12-31T14:29:58.220354+00:00",
     "sources": [
       "https://fred.stlouisfed.org/series/DGS2",
       "https://fred.stlouisfed.org/series/DGS5",
@@ -126,7 +126,7 @@
     },
     {
       "id": "hedge.solve_time.p50",
-      "value": 1065.0,
+      "value": 846.38,
       "unit": "us",
       "statistic": "p50",
       "population": "pure-Python integer hedge solve, 4 futures, 625-point local search",
@@ -134,7 +134,7 @@
     },
     {
       "id": "hedge.solve_time.p99",
-      "value": 2215.0,
+      "value": 1730.83,
       "unit": "us",
       "statistic": "p99",
       "population": "pure-Python integer hedge solve, 4 futures, 625-point local search",
