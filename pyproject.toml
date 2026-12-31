@@ -1,0 +1,8 @@
+[project]
+name = "apexhedge"
+version = "0.1.0"
+description = "Cross-instrument key-rate DV01 hedge optimiser"
+requires-python = ">=3.10"
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]

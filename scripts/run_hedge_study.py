@@ -39,7 +39,7 @@ from apexhedge import (  # noqa: E402
 from apexhedge.book import book_fingerprint  # noqa: E402
 from apexhedge.optimiser import future_dv01_vectors  # noqa: E402
 
-DATA = ROOT / "data" / "ust_par_yields_2016_2026.csv"
+DATA = ROOT / "data" / "ust_par_yields_8pt_2016_2026.csv"
 OUT = ROOT / "evidence" / "2026-12-31" / "run.json"
 
 
@@ -49,7 +49,7 @@ def load_yields(path=DATA):
         reader = csv.reader(fh)
         header = next(reader)
         for row in reader:
-            rows.append((row[0], [float(x) for x in row[1:5]]))
+            rows.append((row[0], [float(x) for x in row[1:9]]))
     return header, rows
 
 
@@ -57,20 +57,21 @@ def yield_changes(rows):
     out = []
     for i in range(1, len(rows)):
         prev, cur = rows[i - 1][1], rows[i][1]
-        out.append([(cur[k] - prev[k]) * 100.0 for k in range(4)])  # percent -> bp
+        out.append([(cur[k] - prev[k]) * 100.0 for k in range(len(cur))])  # percent -> bp
     return out
 
 
 def sample_cov(changes):
     n = len(changes)
-    mean = [sum(c[k] for c in changes) / n for k in range(4)]
-    S = [[0.0] * 4 for _ in range(4)]
+    d = len(changes[0])
+    mean = [sum(c[k] for c in changes) / n for k in range(d)]
+    S = [[0.0] * d for _ in range(d)]
     for c in changes:
-        d = [c[k] - mean[k] for k in range(4)]
-        for i in range(4):
-            for j in range(4):
-                S[i][j] += d[i] * d[j]
-    return [[S[i][j] / (n - 1) for j in range(4)] for i in range(4)]
+        dc = [c[k] - mean[k] for k in range(d)]
+        for i in range(d):
+            for j in range(d):
+                S[i][j] += dc[i] * dc[j]
+    return [[S[i][j] / (n - 1) for j in range(d)] for i in range(d)]
 
 
 def main():
@@ -90,11 +91,11 @@ def main():
     for maturity, face, side in book:
         krd = krd_per_100(yields, maturity)
         exposures.append([k * face / 100.0 * side for k in krd])
-    b = [sum(v[i] for v in exposures) for i in range(4)]
+    b = [sum(v[i] for v in exposures) for i in range(len(exposures[0]))]
     F = future_dv01_vectors(yields)
 
     base_counts, base_resid, base_var_is = baseline_single_future(exposures, F, S_is)
-    opt_counts, opt_resid, opt_var_is = optimise_integer(b, F, S_is)
+    opt_counts, opt_resid, opt_var_is = optimise_integer(b, F, S_is, span=1)
 
     base_var_oos = quad(base_resid, S_oos)
     opt_var_oos = quad(opt_resid, S_oos)
@@ -107,7 +108,7 @@ def main():
     reps = 200
     for _ in range(reps):
         t0 = time.perf_counter_ns()
-        optimise_integer(b, F, S_is)
+        optimise_integer(b, F, S_is, span=1)
         times.append(time.perf_counter_ns() - t0)
     times.sort()
     p50_us = times[len(times) // 2] / 1000.0
@@ -208,7 +209,7 @@ def main():
             "variance of residual daily P&L under a sample covariance of yield changes.",
             "tenors": list(KEY_TENORS),
             "data": {
-                "file": "data/ust_par_yields_2016_2026.csv",
+                "file": "data/ust_par_yields_8pt_2016_2026.csv",
                 "rows": len(rows),
                 "first": rows[0][0],
                 "last": rows[-1][0],

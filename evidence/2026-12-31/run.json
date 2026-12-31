@@ -1,0 +1,363 @@
+{
+  "schema_version": "0.1.0",
+  "run_id": "apexhedge-20261231T142812019238Z",
+  "status": "valid",
+  "claim_kind": "measured",
+  "provenance": {
+    "repository_url": "https://github.com/AAH20/ApexHedge",
+    "commit": "4af2b3a7b4d108f9efee94c8213d6b3e5c70b4b8",
+    "dirty": true,
+    "recorded_at": "2026-12-31T14:28:12.019395+00:00",
+    "sources": [
+      "https://fred.stlouisfed.org/series/DGS2",
+      "https://fred.stlouisfed.org/series/DGS5",
+      "https://fred.stlouisfed.org/series/DGS10",
+      "https://fred.stlouisfed.org/series/DGS30"
+    ]
+  },
+  "workload": {
+    "id": "apexhedge.krd_hedge.study",
+    "version": "0.1.0",
+    "kind": "study",
+    "semantics": "Key-rate DV01 vector of a 24-bond book hedged with four Treasury futures; variance of residual daily P&L under a sample covariance of yield changes.",
+    "tenors": [
+      1.0,
+      2.0,
+      3.0,
+      5.0,
+      7.0,
+      10.0,
+      20.0,
+      30.0
+    ],
+    "data": {
+      "file": "data/ust_par_yields_8pt_2016_2026.csv",
+      "rows": 2747,
+      "first": "2016-01-04",
+      "last": "2026-12-29",
+      "in_sample": "2016-01-04..2021-12-31",
+      "out_of_sample": "2022-01-03..2026-12-29"
+    },
+    "book": {
+      "count": 24,
+      "fingerprint": "c9dd6390c5ee90366f6f87ac4bdf773f8525b9484cbb1b881902dac49ab082a1",
+      "gross_face_usd": 134000000.0,
+      "long_count": 13,
+      "short_count": 11
+    },
+    "model": {
+      "curve": "piecewise-linear par curve through DGS2/DGS5/DGS10/DGS30",
+      "bond": "semiannual par bond; coupon = curve at maturity",
+      "krd": "each key tenor bumped +1 bp; price change per 100 face",
+      "future": {
+        "contract_face_usd": 100000.0,
+        "tenors": [
+          1.0,
+          2.0,
+          3.0,
+          5.0,
+          7.0,
+          10.0,
+          20.0,
+          30.0
+        ]
+      }
+    }
+  },
+  "evidence": {
+    "implementation": "software",
+    "environment": "cpu",
+    "validation": "none"
+  },
+  "measurement": {
+    "method": "deterministic study; no timing claim beyond the solve-time distribution",
+    "sample_count": 2747,
+    "in_sample_days": 1500,
+    "out_of_sample_days": 1246
+  },
+  "metrics": [
+    {
+      "id": "hedge.residual_std_daily_usd.in_sample.baseline",
+      "value": 7811.210723876407,
+      "unit": "USD/day",
+      "statistic": "std",
+      "population": "residual daily P&L of the 24-bond book, 2016-2021 covariance",
+      "direction": "lower"
+    },
+    {
+      "id": "hedge.residual_std_daily_usd.in_sample.optimised",
+      "value": 6760.79267695281,
+      "unit": "USD/day",
+      "statistic": "std",
+      "population": "residual daily P&L of the 24-bond book, 2016-2021 covariance",
+      "direction": "lower"
+    },
+    {
+      "id": "hedge.variance_reduction_pct.in_sample",
+      "value": 25.086768987308417,
+      "unit": "%",
+      "statistic": "reduction",
+      "population": "variance of residual P&L, optimised vs baseline",
+      "direction": "higher"
+    },
+    {
+      "id": "hedge.residual_std_daily_usd.out_of_sample.baseline",
+      "value": 9570.634109426377,
+      "unit": "USD/day",
+      "statistic": "std",
+      "population": "same residuals valued with the 2022-2026 covariance",
+      "direction": "lower"
+    },
+    {
+      "id": "hedge.residual_std_daily_usd.out_of_sample.optimised",
+      "value": 8311.661251968379,
+      "unit": "USD/day",
+      "statistic": "std",
+      "population": "same residuals valued with the 2022-2026 covariance",
+      "direction": "lower"
+    },
+    {
+      "id": "hedge.variance_reduction_pct.out_of_sample",
+      "value": 24.578660143771856,
+      "unit": "%",
+      "statistic": "reduction",
+      "population": "variance of residual P&L, optimised vs baseline",
+      "direction": "higher"
+    },
+    {
+      "id": "hedge.solve_time.p50",
+      "value": 1065.0,
+      "unit": "us",
+      "statistic": "p50",
+      "population": "pure-Python integer hedge solve, 4 futures, 625-point local search",
+      "direction": "lower"
+    },
+    {
+      "id": "hedge.solve_time.p99",
+      "value": 2215.0,
+      "unit": "us",
+      "statistic": "p99",
+      "population": "pure-Python integer hedge solve, 4 futures, 625-point local search",
+      "direction": "lower"
+    }
+  ],
+  "residuals": {
+    "baseline": {
+      "counts": [
+        -28,
+        34,
+        145,
+        -3
+      ],
+      "vector": [
+        536.1502264144207,
+        695.7811015602573,
+        -5062.223017332457,
+        1442.8192639381482,
+        6442.000209041909,
+        -5710.652537699615,
+        2310.7120449350873,
+        -500.36374623907477
+      ]
+    },
+    "optimised": {
+      "counts": [
+        -63,
+        83,
+        112,
+        11
+      ],
+      "vector": [
+        556.0948640040664,
+        1952.9388361070514,
+        -5123.779780618378,
+        -471.3693160123711,
+        6554.603846720155,
+        -3905.714146229684,
+        1812.2253091708558,
+        -1556.7723015801253
+      ]
+    },
+    "book_vector": [
+      600.2865182797734,
+      -174.4161572480607,
+      -4695.949101699029,
+      3366.6869125190146,
+      7332.680484754519,
+      3516.4781619378973,
+      2203.893458699895,
+      -726.7370080978712
+    ]
+  },
+  "covariance_in_sample": [
+    [
+      5.29798354458531,
+      5.064426061818969,
+      5.411275072270398,
+      5.499873693573501,
+      5.372308650211249,
+      4.987287525016681,
+      4.539008227707368,
+      4.265120747164783
+    ],
+    [
+      5.064426061818969,
+      10.572674672003455,
+      10.703364020458059,
+      11.336285078941508,
+      11.22134845452525,
+      10.324621747831888,
+      9.241258616855683,
+      8.570988659106057
+    ],
+    [
+      5.411275072270398,
+      10.703364020458059,
+      12.876070269068316,
+      13.648388703580164,
+      13.801597509450751,
+      12.932867244829891,
+      11.857513898154329,
+      11.055071380920614
+    ],
+    [
+      5.499873693573501,
+      11.336285078941508,
+      13.648388703580164,
+      16.36526173004224,
+      16.790565265732674,
+      16.059869246164098,
+      15.142632866355342,
+      14.22656170780522
+    ],
+    [
+      5.372308650211249,
+      11.22134845452525,
+      13.801597509450751,
+      16.790565265732674,
+      18.503960862797484,
+      17.979335557037956,
+      17.532426061818988,
+      16.73017745163437
+    ],
+    [
+      4.987287525016681,
+      10.324621747831888,
+      12.932867244829891,
+      16.059869246164098,
+      17.979335557037956,
+      18.627447631754446,
+      18.559466310873944,
+      18.01255236824553
+    ],
+    [
+      4.539008227707368,
+      9.241258616855683,
+      11.857513898154329,
+      15.142632866355342,
+      17.532426061818988,
+      18.559466310873944,
+      20.27667333778076,
+      19.703775850567038
+    ],
+    [
+      4.265120747164783,
+      8.570988659106057,
+      11.055071380920614,
+      14.22656170780522,
+      16.73017745163437,
+      18.01255236824553,
+      19.703775850567038,
+      20.248314876584377
+    ]
+  ],
+  "covariance_out_of_sample": [
+    [
+      31.350550194356842,
+      35.20066912916508,
+      33.80713350996266,
+      30.673878821868513,
+      27.677492635066823,
+      23.194199591302638,
+      16.883356217808675,
+      14.839701663798047
+    ],
+    [
+      35.20066912916508,
+      49.94519587176974,
+      48.39467790906799,
+      45.3300972751358,
+      41.4845603924526,
+      35.447081423607834,
+      26.742663752925022,
+      23.760872059667225
+    ],
+    [
+      33.80713350996266,
+      48.39467790906799,
+      51.010083995692916,
+      48.085680120159516,
+      44.92192268270531,
+      39.02182276457356,
+      30.20575850754547,
+      27.209523809523812
+    ],
+    [
+      30.673878821868513,
+      45.3300972751358,
+      48.085680120159516,
+      48.76565974975334,
+      46.42663430608473,
+      41.39243136268998,
+      33.62616630244903,
+      30.868502581755607
+    ],
+    [
+      27.677492635066823,
+      41.4845603924526,
+      44.92192268270531,
+      46.42663430608473,
+      45.97670102561128,
+      41.63729009134451,
+      35.05897683833249,
+      32.649110728628735
+    ],
+    [
+      23.194199591302638,
+      35.447081423607834,
+      39.02182276457356,
+      41.39243136268998,
+      41.63729009134451,
+      39.21273601629626,
+      34.08502517292282,
+      32.283993115318445
+    ],
+    [
+      16.883356217808675,
+      26.742663752925022,
+      30.20575850754547,
+      33.62616630244903,
+      35.05897683833249,
+      34.08502517292282,
+      32.55088862673802,
+      31.091222030981065
+    ],
+    [
+      14.839701663798047,
+      23.760872059667225,
+      27.209523809523812,
+      30.868502581755607,
+      32.649110728628735,
+      32.283993115318445,
+      31.091222030981065,
+      30.813080895008525
+    ]
+  ],
+  "limitations": [
+    "Key-rate DV01 is the four-point par-curve bump model, not a full curve risk (no 7y/20y nodes).",
+    "Futures are modelled as par bonds at the tenors; real CTD baskets and margin are not represented.",
+    "The book is synthetic and deterministic (seed 0x4150455848454447); it is not a real portfolio.",
+    "The covariance is a sample covariance of daily yield changes; it does not capture spread risk, basis risk between bonds and futures, or transaction costs.",
+    "The in-sample fit and the out-of-sample valuation use the same residuals; the out-of-sample number is a covariance stress, not a trading backtest."
+  ]
+}
