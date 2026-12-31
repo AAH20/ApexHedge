@@ -117,7 +117,9 @@ def main():
     commit = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     dirty = bool(
         subprocess.check_output(
-            ["git", "status", "--porcelain", "--untracked-files=no"], cwd=ROOT, text=True
+            ["git", "status", "--porcelain", "--untracked-files=no", "--", ".",
+             ":(exclude)evidence"],
+            cwd=ROOT, text=True,
         ).strip()
     )
 
