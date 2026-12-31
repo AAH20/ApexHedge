@@ -19,7 +19,7 @@ Daily par yields from FRED (DGS1, DGS2, DGS3, DGS5, DGS7, DGS10, DGS20, DGS30),
 - Baseline: each position hedged with its best single future, DV01-matched.
 - Optimised: all four futures, integer counts from a minimum-variance solve
   (`F' S F w = F' S b`) plus a ±1 contract local search.
-- Solve time (pure Python, one thread): p50 1.07 ms, p99 2.2 ms.
+- Solve time (pure Python, one thread): p50 811 µs, p99 902 µs.
 
 The evidence record is [`evidence/2026-12-31/run.json`](evidence/2026-12-31/run.json):
 it stores both residual vectors and both covariance matrices, so every number above can be
